@@ -1,18 +1,21 @@
 "use strict";
+
 class Ciudad {
-    constructor(ciudad, pais, gentilicio) {
-        this.ciudad = ciudad;
+    constructor(nombre, pais, gentilicio) {
+        this.nombre = nombre;
         this.pais = pais;
         this.gentilicio = gentilicio;
+        this.apikey = "20fc7d61d968fe76a4ce45abfac408b3";
     }
 
-    rellenarAtributos() {
-        this.poblacion = "27.544"; // Puedes ajustar el dato real según el libro de ruta
-        this.coordenadas = "36.7339° N, -3.6911° O";
+    rellenarAtributos(poblacion, latitud, longitud) {
+        this.poblacion = poblacion;
+        this.latitud = latitud;
+        this.longitud = longitud;
     }
 
     getCiudad() {
-        return this.ciudad;
+        return this.nombre;
     }
 
     getPais() {
@@ -20,32 +23,149 @@ class Ciudad {
     }
 
     getInformacionSecundaria() {
-        return "<ul><li>Gentilicio: " + this.gentilicio + "</li><li>Población: " + this.poblacion + " habitantes</li></ul>";
+        return `<ul>
+            <li>Gentilicio: ${this.gentilicio}</li>
+            <li>Población: ${this.poblacion}</li>
+        </ul>`;
     }
 
     escribeCoordenadas() {
-        const mensaje = document.createElement("p");
-        mensaje.textContent = "Coordenadas de la ciudad: " + this.coordenadas;
-        const seccionActual = document.querySelector("main > section:last-of-type");
-        if (seccionActual) {
-            seccionActual.appendChild(mensaje);
+        const seccion = document.querySelector("main > section");
+
+        if (seccion) {
+            const p = document.createElement("p");
+
+            p.textContent =
+                `Latitud: ${this.latitud}, longitud: ${this.longitud}`;
+
+            seccion.append(p);
         }
+    }
+
+    getMeteorologia() {
+        $.ajax({
+            url: "https://api.openweathermap.org/data/2.5/weather",
+            dataType: "xml",
+            method: "GET",
+            timeout: 10000,
+            data: {
+                q: `${this.nombre},ES`,
+                mode: "xml",
+                units: "metric",
+                lang: "es",
+                appid: this.apikey
+            },
+            success: datos => this.procesarXML(datos),
+            error: () => $("main").append(
+                $("<p>").text(
+                    "No se ha podido obtener la meteorología."
+                )
+            )
+        });
+    }
+
+    procesarXML(datos) {
+        const xml = $(datos);
+
+        const valor = (selector, atributo = "value") =>
+            xml.find(selector).attr(atributo);
+
+        const fecha = new Date().toLocaleDateString("es-ES", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            timeZone: "Europe/Madrid"
+        });
+
+        const direccion =
+            valor("wind direction", "name") ||
+            valor("wind direction") ||
+            "No disponible";
+
+        const informacion = [
+            `Temperatura actual: ${valor("temperature")} °C`,
+            `Sensación térmica: ${valor("feels_like")} °C`,
+            `Humedad: ${valor("humidity")} %`,
+            `Presión atmosférica: ${valor("pressure")} hPa`,
+            `Velocidad del viento: ${valor("wind speed")} m/s`,
+            `Dirección del viento: ${direccion}`,
+            `Hora de salida del sol: ${
+                this.formatearHora(valor("sun", "rise"))
+            }`,
+            `Hora de puesta del sol: ${
+                this.formatearHora(valor("sun", "set"))
+            }`
+        ];
+
+        const icono = valor("weather", "icon");
+
+        const imagen = $("<img>").attr({
+            src: `https://openweathermap.org/img/wn/${icono}@2x.png`,
+            alt: valor("weather") || "Icono meteorológico"
+        });
+
+        const lista = $("<ul>");
+
+        informacion.forEach(dato =>
+            lista.append($("<li>").text(dato))
+        );
+
+        $("main").append(
+            $("<section>").append(
+                $("<h3>").text(
+                    `El tiempo meteorológico hoy (${fecha})`
+                ),
+                imagen,
+                lista
+            )
+        );
+    }
+
+    formatearHora(valor) {
+        if (!valor) return "No disponible";
+
+        const fecha = new Date(
+            /(?:Z|[+-]\d{2}:\d{2})$/i.test(valor)
+                ? valor
+                : valor + "Z"
+        );
+
+        if (Number.isNaN(fecha.getTime())) {
+            return "No disponible";
+        }
+
+        return fecha.toLocaleTimeString("es-ES", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: "Europe/Madrid"
+        });
     }
 }
 
-let etapaCiudad = new Ciudad("Almuñécar", "España", "Sexitan@");
-etapaCiudad.rellenarAtributos();
+document.addEventListener("DOMContentLoaded", () => {
+    const ciudad = new Ciudad(
+        "Almuñécar",
+        "España",
+        "Sexitano/a"
+    );
 
-const seccionMeteo = document.createElement("section");
-const h3Meteo = document.createElement("h3");
-h3Meteo.textContent = etapaCiudad.getCiudad() + ", " + etapaCiudad.getPais();
-seccionMeteo.appendChild(h3Meteo);
+    ciudad.rellenarAtributos(27000, 36.7339, -3.6907);
 
-seccionMeteo.insertAdjacentHTML("beforeend", etapaCiudad.getInformacionSecundaria());
+    const seccion = document.createElement("section");
+    const titulo = document.createElement("h3");
 
-const h2Destino = document.querySelector("main > h2");
-if (h2Destino) {
-    h2Destino.insertAdjacentElement("afterend", seccionMeteo);
-}
+    titulo.textContent =
+        `${ciudad.getCiudad()} - ${ciudad.getPais()}`;
 
-etapaCiudad.escribeCoordenadas();
+    seccion.append(titulo);
+
+    seccion.insertAdjacentHTML(
+        "beforeend",
+        ciudad.getInformacionSecundaria()
+    );
+
+    document.querySelector("main").append(seccion);
+
+    ciudad.escribeCoordenadas();
+    ciudad.getMeteorologia();
+});

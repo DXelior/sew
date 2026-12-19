@@ -1,3 +1,9 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/php/controladorClasificaciones.php';
+$controlador = new ControladorClasificaciones();
+$contenidoMain = $controlador->obtenerContenidoMain();
+?>
 <!DOCTYPE HTML>
 
 <html lang="es">
@@ -18,11 +24,16 @@
     <!--Enlace a las hojas de estilo-->
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1><a title="Página principal" href="index.html">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">&#9776;</button>
 
         <nav>
             <a title="Página principal" href="index.html">Inicio</a>
@@ -30,52 +41,34 @@
             <a title="Página del equipo asignado" href="equipo.html">Equipo</a>
             <a title="Página de la etapa asignada" href="etapa.html">Etapa</a>
             <a title="Página de la meteorología de la etapa" href="meteorologia.html">Meteorología</a>
-            <a title="Página de la clasificación" href="clasificaciones.html" aria-current="page">Clasificaciones</a>
+            <a title="Página de la clasificación" href="clasificaciones.php" aria-current="page">Clasificaciones</a>
             <a title="Página de juegos" href="juegos.html">Juegos</a>
             <a title="Página para ayuda al usuario" href="ayuda.html">Ayuda</a>
         </nav>
     </header>
+
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16">
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar...">
+        </search>
+
+        <a href="php/admin.php" title="Zona privada de administración">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16">
+            Admin
+        </a>
+    </div>
+
     <nav aria-label="migas">
         <ol>
             <li><a title="Página principal" href="index.html">Inicio</a>>> Clasificaciones</li>
         </ol>
     </nav>
     <main>
-        <h2>Clasificaciones</h2>
-        <section>
-            <h3>Temporada 2025</h3>
-            <table>
-                <caption>Resultados Temporada 2025</caption>
-                <tr>
-                    <th id="th-concepto" scope="col">Nombre del Dato</th>
-                    <th id="th-resultado" scope="col">Resultado</th>
-                </tr>
-                <tr>
-                    <td headers="th-concepto">Dato 1</td>
-                    <td headers="th-resultado">xxxxx</td>
-                </tr>
-                <tr>
-                    <td headers="th-concepto">Dato 2</td>
-                    <td headers="th-resultado">xxxxx</td>
-                </tr>
-                <tr>
-                    <td headers="th-concepto">Dato 3</td>
-                    <td headers="th-resultado">xxxxx</td>
-                </tr>
-                <tr>
-                    <td headers="th-concepto">Dato 4</td>
-                    <td headers="th-resultado">xxxxx</td>
-                </tr>
-                <tr>
-                    <td headers="th-concepto">Dato 5</td>
-                    <td headers="th-resultado">xxxxx</td>
-                </tr>
-                <tr>
-                    <td headers="th-concepto">Dato 6</td>
-                    <td headers="th-resultado">xxxxx</td>
-                </tr>
-            </table>
-        </section>
+        <?= $contenidoMain ?>
     </main>
 
     <footer>

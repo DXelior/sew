@@ -1,3 +1,4 @@
+
 /* ***************************************/
 /*           LaVuelta2026                */
 /*          Estilos layout               */
@@ -15,11 +16,28 @@ body {
     display: grid;
     grid-template-areas:
         "cabecera"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
     margin: 0;
+}
+
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    margin: 0.5rem 1rem;
+}
+
+/* Especificidad: 001 */
+search {
+    border: 0.0625rem solid #ccc;
 }
 
 /* Especificidad: 001 */
@@ -28,13 +46,39 @@ header {
 }
 
 /* Especificidad: 011 */
-header+nav {
+nav[aria-label="migas"] {
     grid-area: migas;
+}
+
+/* Especificidad: 002 */
+main img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Especificidad: 002 */
+main video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Especificidad: 002 */
+main audio {
+    max-width: 100%;
 }
 
 /* Especificidad: 001 */
 main {
     grid-area: contenido;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Especificidad: 003 */
+main > section > div {
+    width: 100%;
+    height: 28rem;
+    margin-top: 1rem;
 }
 
 /* Especificidad: 001 */
@@ -42,13 +86,17 @@ footer {
     grid-area: pie;
 }
 
-
 /* Especificidad: 001 */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
+}
+
+/* Especificidad: 002 */
+header > button {
+    display: none;
 }
 
 /* Especificidad: 001 */
@@ -60,7 +108,7 @@ footer {
     padding: 1rem;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 section:has(picture) {
     display: flex;
     flex-wrap: wrap;
@@ -68,30 +116,30 @@ section:has(picture) {
     justify-content: space-around;
 }
 
-/* Especificidad: 012 */
-section:has(picture)>h3 {
+/* Especificidad: 003 */
+section:has(picture) > h3 {
     flex-basis: 100%;
 }
 
-/* Especificidad: 012 */
-section:has(picture)>picture {
+/* Especificidad: 003 */
+section:has(picture) > picture {
     order: 1;
 }
 
-/* Especificidad: 012 */
-section:has(picture)>ul {
+/* Especificidad: 003 */
+section:has(picture) > ul {
     list-style: none;
     order: 2;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 section:has(video) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
-/* Especificidad: 011 */
+/* Especificidad: 002 */
 section:has(article) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -100,52 +148,87 @@ section:has(article) {
     gap: 1em;
 }
 
-/* Especificidad: 012 */
-section:has(article)>h3 {
+/* Especificidad: 003 */
+section:has(article) > h3 {
     grid-column: 1 / -1;
 }
 
 /* Tabletas (<= 1024px) */
 @media (max-width: 1024px) {
 
-    /* Especificidad: 011 */
+    /* Especificidad: 002 */
     section:has(article) {
         grid-template-columns: repeat(2, 1fr);
-        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original repeat(4, 1fr) */
     }
 
-    /* Especificidad: 001 */
-    header {
+    /* Especificidad: 001 y 002 */
+    header,
+    div:has(search) {
         flex-direction: column;
-        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original row */
     }
 
+    /* Especificidad: 002 */
+    div:has(search) {
+        justify-self: center;
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original end */
+    }
 
-    /* Especificidad: 011 */
-    header+nav {
+    /* Especificidad: 002 */
+    header > button {
+        display: block;
+        margin-bottom: 1rem;
+        /* ADVERTENCIA: redefinición de la propiedad
+           display con valor original none */
+    }
+
+    /* Especificidad: 002 */
+    header > nav {
         display: none;
-        /*ADVERTENCIA: redefinición de la propiedad con valor original block */
+    }
+
+    /* Especificidad: 012 */
+    header > nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
     }
 }
 
 /* Dispositivos móviles (<= 768px) */
 @media (max-width: 768px) {
 
-    /* Especificidad: 011 */
+    /* Especificidad: 003 */
+    article > h2 + img {
+        width: 100%;
+    }
+
+    /* Especificidad: 003 */
+    main > section > div {
+        height: 20rem;
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original 28rem */
+    }
+
+    /* Especificidad: 002 */
     section:has(article) {
         grid-template-columns: 1fr;
-        /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original repeat(4, 1fr)
+           y repeat(2, 1fr) en tabletas */
     }
+}
 
-    /* Especificidad: 001 */
-    header {
-        flex-direction: column;
-        /*ADVERTENCIA: redefinición de la propiedad con valor original row */
-    }
-
-    /* Especificidad: 011 */
-    header+nav {
-        display: none;
-        /*ADVERTENCIA: redefinición de la propiedad con valor original block */
-    }
+/* Aumenta el tamaño y la separación de los enlaces
+   de las referencias para mejorar la accesibilidad. */
+/* Especificidad: 0,0,6 */
+main > section > h4 + ul > li > a {
+    display: inline-block;
+    min-height: 1.5em;
+    padding: 0.3em 0;
+    overflow-wrap: anywhere;
 }

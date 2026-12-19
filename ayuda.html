@@ -18,11 +18,14 @@
     <!--Enlace a las hojas de estilo-->
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1><a title="Página principal" href="index.html">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">&#9776;</button>
 
         <nav>
             <a title="Página principal" href="index.html">Inicio</a>
@@ -30,11 +33,27 @@
             <a title="Página del equipo asignado" href="equipo.html">Equipo</a>
             <a title="Página de la etapa asignada" href="etapa.html">Etapa</a>
             <a title="Página de la meteorología de la etapa" href="meteorologia.html">Meteorología</a>
-            <a title="Página de la clasificación" href="clasificaciones.html">Clasificaciones</a>
+            <a title="Página de la clasificación" href="clasificaciones.php">Clasificaciones</a>
             <a title="Página de juegos" href="juegos.html">Juegos</a>
             <a title="Página para ayuda al usuario" href="ayuda.html" aria-current="page">Ayuda</a>
         </nav>
     </header>
+
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16">
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar...">
+        </search>
+
+        <a href="php/admin.php" title="Zona privada de administración">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16">
+            Admin
+        </a>
+    </div>
+
     <nav aria-label="migas">
         <ol>
             <li><a title="Página principal" href="index.html">Inicio</a>>> Ayuda</li>
@@ -62,38 +81,22 @@
         </section>
         <section>
             <h3>Etapa</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-                voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <p>Consulta la información de la etapa cargando su archivo XML. Puedes visualizar el recorrido y la altimetría mediante los archivos correspondientes.</p>
             <a title="Página de la etapa asignada" href="etapa.html">Etapa</a>
         </section>
         <section>
             <h3>Meteorología</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-                voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <p>Consulta la información meteorológica de las localidades de la etapa.</p>
             <a title="Página de la meteorología de la etapa" href="meteorologia.html">Meteorología</a>
         </section>
         <section>
             <h3>Clasificaciones</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-                voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-            <a title="Página de la clasificación" href="clasificaciones.html">Clasificaciones</a>
+            <p>Consulta la clasificación individual de la etapa, la clasificación general individual y la clasificación general por equipos. Los datos se obtienen de la base de datos.</p>
+            <a title="Página de la clasificación" href="clasificaciones.php">Clasificaciones</a>
         </section>
         <section>
             <h3>Juegos</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-                voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-                proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <p>Responde las preguntas sobre la etapa y comprueba el resultado del cuestionario.</p>
             <a title="Página de juegos" href="juegos.html">Juegos</a>
         </section>
         <section>

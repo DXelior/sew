@@ -12,7 +12,7 @@
 
         <velocidadMediaGanador unidades="km/h">42.23</velocidadMediaGanador>
 
-        <desnivel unidades="m">3400</desnivel>
+        <desnivel unidades="m">3404</desnivel>
 
         <lugarSalida>Almuñécar</lugarSalida>
         <lugarMeta>Loja</lugarMeta>
@@ -28,45 +28,44 @@
 
 
         <fotografías>
-            <fotografía>Corredores Etapa 13.jpg</fotografía>
-            <fotografía>Salida Vuelta.jpg</fotografía>
-            <fotografía>Meta Vuelta.jpg</fotografía>
+            <fotografía>Corredores_Etapa_13.jpg</fotografía>
+            <fotografía>Salida_Vuelta.jpg</fotografía>
+            <fotografía>Meta_Vuelta.jpg</fotografía>
         </fotografías>
 
 
         <vídeos>
-            <vídeo>Video Vuelta.mp4</vídeo>
+            <vídeo>Video_Vuelta.mp4</vídeo>
         </vídeos>
 
 
         <sonidos>
-            <sonido>Podcast Vuelta.mp3</sonido>
+            <sonido>Podcast_Vuelta.mp3</sonido>
         </sonidos>
 
 
         <datosSalida
-            longitud="-3.691"
-            latitud="36.733"
-            altitud="10"
+            longitud="-3.645"
+            latitud="36.744"
+            altitud="119"
             unidadesLongitud="grados"
             unidadesLatitud="grados"
-            unidadesAltitud="m">Salida de Almuñécar</datosSalida>
-
+            unidadesAltitud="m">Salida de Almuñécar
+        </datosSalida>
 
         <datosMeta
             longitud="-4.15129"
             latitud="37.16887"
-            altitud="453"
+            altitud="500"
             unidadesLongitud="grados"
             unidadesLatitud="grados"
-            unidadesAltitud="m">Meta en Loja</datosMeta>
-
+            unidadesAltitud="m">Meta en Loja
+        </datosMeta>
 
         <hitos>
-
             <hito
-                longitud="-3.553"
-                latitud="36.820"
+                longitud="-3.565"
+                latitud="36.884"
                 altitud="820"
                 unidadesLongitud="grados"
                 unidadesLatitud="grados"
@@ -78,8 +77,8 @@
             </hito>
 
             <hito
-                longitud="-3.701"
-                latitud="37.012"
+                longitud="-3.742"
+                latitud="36.945"
                 altitud="1348"
                 unidadesLongitud="grados"
                 unidadesLatitud="grados"
@@ -91,9 +90,9 @@
             </hito>
 
             <hito
-                longitud="-3.882"
-                latitud="37.135"
-                altitud="650"
+                longitud="-3.984"
+                latitud="37.237"
+                altitud="559"
                 unidadesLongitud="grados"
                 unidadesLatitud="grados"
                 unidadesAltitud="m"
@@ -104,8 +103,8 @@
             </hito>
 
             <hito
-                longitud="-3.985"
-                latitud="37.210"
+                longitud="-3.997"
+                latitud="37.296"
                 altitud="1034"
                 unidadesLongitud="grados"
                 unidadesLatitud="grados"
@@ -115,160 +114,120 @@
                 <tipo>Montaña</tipo>
                 <categoría>2ª categoría</categoría>
             </hito>
-
         </hitos>
 
-
         <puntosAnónimos>
-            <puntoAnónimo
-                longitud="-3.670"
-                latitud="36.738"
-                altitud="25"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="5.0"
-                unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.620"
-                latitud="36.745"
-                altitud="45"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="12.0"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.605" latitud="36.744"
+                altitud="15" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="3.7" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.580"
-                latitud="36.780"
-                altitud="420"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="22.5"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.587" latitud="36.746"
+                altitud="24" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="5.0" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.553"
-                latitud="36.820"
-                altitud="820"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="31.2"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.540" latitud="36.765"
+                altitud="55" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="10.5" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.570"
-                latitud="36.880"
-                altitud="610"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="42.5"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.530" latitud="36.815"
+                altitud="98" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="17.1" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.610"
-                latitud="36.930"
-                altitud="720"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="54.0"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.584" latitud="36.835"
+                altitud="323" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="23.6" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.650"
-                latitud="36.975"
-                altitud="850"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="68.0"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.541" latitud="36.908"
+                altitud="710" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="38.8" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.701"
-                latitud="37.012"
-                altitud="1348"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="83.4"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.580" latitud="36.929"
+                altitud="540" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="42.9" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.750"
-                latitud="37.030"
-                altitud="890"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="97.1"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.565" latitud="36.937"
+                altitud="555" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="44.5" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.800"
-                latitud="37.050"
-                altitud="825"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="108.3"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.549" latitud="36.951"
+                altitud="701" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="48.2" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.830"
-                latitud="37.080"
-                altitud="895"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="122.0"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.568" latitud="36.987"
+                altitud="780" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="53.3" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.882"
-                latitud="37.135"
-                altitud="650"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="145.0"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.626" latitud="37.023"
+                altitud="749" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="61.0" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-3.985"
-                latitud="37.210"
-                altitud="1034"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="155.4"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.677" latitud="37.019"
+                altitud="858" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="67.8" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-4.020"
-                latitud="37.310"
-                altitud="820"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="168.3"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.823" latitud="36.948"
+                altitud="910" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="93.0" unidadesD="km" />
 
-            <puntoAnónimo
-                longitud="-4.080"
-                latitud="37.250"
-                altitud="480"
-                unidadesLongitud="grados"
-                unidadesLatitud="grados"
-                unidadesAltitud="m"
-                distancia="180.9"
-                unidadesD="km" />
+            <puntoAnónimo longitud="-3.884" latitud="36.996"
+                altitud="845" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="104.3" unidadesD="km" />
+
+            <puntoAnónimo longitud="-3.932" latitud="37.036"
+                altitud="890" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="111.7" unidadesD="km" />
+
+            <puntoAnónimo longitud="-3.918" latitud="37.089"
+                altitud="710" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="117.8" unidadesD="km" />
+
+            <puntoAnónimo longitud="-3.914" latitud="37.150"
+                altitud="650" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="127.9" unidadesD="km" />
+
+            <puntoAnónimo longitud="-3.933" latitud="37.209"
+                altitud="568" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="136.0" unidadesD="km" />
+
+            <puntoAnónimo longitud="-3.967" latitud="37.222"
+                altitud="570" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="141.5" unidadesD="km" />
+
+            <puntoAnónimo longitud="-4.011" latitud="37.321"
+                altitud="864" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="159.5" unidadesD="km" />
+
+            <puntoAnónimo longitud="-4.068" latitud="37.302"
+                altitud="790" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="165.2" unidadesD="km" />
+
+            <puntoAnónimo longitud="-4.048" latitud="37.199"
+                altitud="484" unidadesLongitud="grados"
+                unidadesLatitud="grados" unidadesAltitud="m"
+                distancia="180.9" unidadesD="km" />
+
         </puntosAnónimos>
 
 
