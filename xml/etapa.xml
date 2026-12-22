@@ -21,17 +21,17 @@
         </referencias>
 
         <fotografías>
-            <fotografía>Corredores_Etapa_13.jpg</fotografía>
-            <fotografía>Salida_Vuelta.jpg</fotografía>
-            <fotografía>Meta_Vuelta.jpg</fotografía>
+            <fotografía>multimedia/Corredores_Etapa_13.jpg</fotografía>
+            <fotografía>multimedia/Salida_Vuelta.jpg</fotografía>
+            <fotografía>multimedia/Meta_Vuelta.jpg</fotografía>
         </fotografías>
 
         <vídeos>
-            <vídeo>Video_Vuelta.mp4</vídeo>
+            <vídeo>multimedia/Video_Vuelta.mp4</vídeo>
         </vídeos>
 
         <sonidos>
-            <sonido>Podcast_Vuelta.mp3</sonido>
+            <sonido>multimedia/Podcast_Vuelta.mp3</sonido>
         </sonidos>
 
         <datosSalida

@@ -33,33 +33,41 @@ $contenidoMain = $controlador->obtenerContenidoMain();
 <body>
     <header>
         <h1><a title="Página principal" href="index.html">LaVuelta2026</a></h1>
-        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">&#9776;</button>
+        <button type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false">
+    ☰ Menú
+</button>
 
         <nav>
-            <a title="Página principal" href="index.html">Inicio</a>
-            <a title="Página del ciclista asignado" href="ciclista.html">Ciclista</a>
-            <a title="Página del equipo asignado" href="equipo.html">Equipo</a>
-            <a title="Página de la etapa asignada" href="etapa.html">Etapa</a>
-            <a title="Página de la meteorología de la etapa" href="meteorologia.html">Meteorología</a>
-            <a title="Página de la clasificación" href="clasificaciones.php" aria-current="page">Clasificaciones</a>
-            <a title="Página de juegos" href="juegos.html">Juegos</a>
-            <a title="Página para ayuda al usuario" href="ayuda.html">Ayuda</a>
-        </nav>
+    <a title="Consulta las imágenes y últimas noticias de La Vuelta 2026" href="index.html">Inicio</a>
+    <a title="Conoce la trayectoria y estadísticas de Gianmarco Garofoli" href="ciclista.html">Ciclista</a>
+    <a title="Descubre el equipo Soudal Quick-Step y sus integrantes" href="equipo.html">Equipo</a>
+    <a title="Consulta el recorrido, perfil e información de la etapa 13" href="etapa.html">Etapa</a>
+    <a title="Consulta las condiciones meteorológicas de la etapa" href="meteorologia.html">Meteorología</a>
+    <a title="Consulta los resultados de las distintas etapas" href="clasificaciones.php" aria-current="page">Clasificaciones</a>
+    <a title="Pon a prueba tus conocimientos sobre la etapa 13" href="juegos.html">Juegos</a>
+    <a title="Aprende a navegar y utilizar las funcionalidades de la web" href="ayuda.html">Ayuda</a>
+</nav>
     </header>
 
     <!-- Herramientas -->
     <div>
         <search aria-label="Buscador">
             <label for="busqueda">
-                <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16">
+                <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16"/>
             </label>
-            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar...">
+            <input type="search" id="busqueda" aria-label="Buscar texto en esta página"
+                placeholder="Buscar en esta página" aria-describedby="ayuda-busqueda"/>
+            <small id="ayuda-busqueda">
+                Busca texto en esta página, no en toda la web. Pulsa Enter para resaltar coincidencias.
+            </small>
         </search>
 
-        <a href="php/admin.php" title="Zona privada de administración">
-            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16">
-            Admin
-        </a>
+        <a href="php/admin.php" title="Acceso privado para la administración de la base de datos">
+    <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+    Admin
+</a>
     </div>
 
     <nav aria-label="migas">

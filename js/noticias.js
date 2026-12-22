@@ -10,7 +10,7 @@ class Noticias {
             $("<h3>").text("Noticias")
         );
 
-        $("main").append(this.seccion);
+        $("main > .portada").append(this.seccion);
 
         this.buscar();
     }

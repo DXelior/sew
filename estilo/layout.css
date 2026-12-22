@@ -1,4 +1,3 @@
-
 /* ***************************************/
 /*           LaVuelta2026                */
 /*          Estilos layout               */
@@ -28,21 +27,60 @@ body {
 div:has(search) {
     grid-area: herramientas;
     display: flex;
+    flex-wrap: wrap;
     justify-self: end;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     padding: 0.5rem;
-    margin: 0.5rem 1rem;
+    margin: 0.25rem 1rem;
 }
 
 /* Especificidad: 001 */
 search {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem;
     border: 0.0625rem solid #ccc;
+}
+
+/* Especificidad: 002 */
+search>small {
+    grid-column: 1 / -1;
+}
+
+/* Especificidad: 012 */
+search>input[type="search"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 /* Especificidad: 001 */
 header {
     grid-area: cabecera;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* Especificidad: 002 */
+header>nav {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Especificidad: 002 */
+header>button {
+    display: none;
+    padding: 0.65em 1em;
+    min-height: 2.75rem;
 }
 
 /* Especificidad: 011 */
@@ -72,10 +110,11 @@ main {
     grid-area: contenido;
     min-width: 0;
     overflow-wrap: anywhere;
+    padding: 1rem;
 }
 
 /* Especificidad: 003 */
-main > section > div {
+main>section>div {
     width: 100%;
     height: 28rem;
     margin-top: 1rem;
@@ -84,23 +123,6 @@ main > section > div {
 /* Especificidad: 001 */
 footer {
     grid-area: pie;
-}
-
-/* Especificidad: 001 */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-}
-
-/* Especificidad: 002 */
-header > button {
-    display: none;
-}
-
-/* Especificidad: 001 */
-footer {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -117,23 +139,23 @@ section:has(picture) {
 }
 
 /* Especificidad: 003 */
-section:has(picture) > h3 {
+section:has(picture)>h3 {
     flex-basis: 100%;
 }
 
 /* Especificidad: 003 */
-section:has(picture) > picture {
+section:has(picture)>picture {
     order: 1;
 }
 
 /* Especificidad: 003 */
-section:has(picture) > ul {
+section:has(picture)>ul {
     list-style: none;
     order: 2;
 }
 
-/* Especificidad: 002 */
-section:has(video) {
+/* Especificidad: 012 */
+section:has(video):not(.multimedia-etapa) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -144,12 +166,81 @@ section:has(article) {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-items: center;
-    align-items: center;
+    align-items: start;
     gap: 1em;
 }
 
 /* Especificidad: 003 */
-section:has(article) > h3 {
+section:has(article)>h3 {
+    grid-column: 1 / -1;
+}
+
+/* Aumenta el tamaño y la separación de los enlaces
+   de las referencias para mejorar la accesibilidad. */
+/* Especificidad: 006 */
+main>section>h4+ul>li>a {
+    display: inline-block;
+    min-height: 1.5em;
+    padding: 0.3em 0;
+    overflow-wrap: anywhere;
+}
+
+/* Separación entre secciones consecutivas */
+/* Especificidad: 003 */
+main>section+section {
+    margin-top: 2rem;
+}
+
+/* Presentación de la navegación desplegada */
+/* Especificidad: 013 */
+header>nav.abierto>a {
+    padding: 0.5rem;
+}
+
+/* Especificidad: 011 */
+main>.portada {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+/* Distribución específica de las noticias de portada. */
+/* Especificidad: 012 */
+.portada>section:has(article) {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+}
+
+/* Especificidad: 002 */
+details>pre {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* Especificidad: 002 */
+main>details {
+    margin-block: 0.75rem;
+}
+
+/* Especificidad: 011 */
+section.multimedia-etapa {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+/* Especificidad: 012 */
+section.multimedia-etapa>img {
+    width: min(100%, 640px);
+}
+
+/* Especificidad: 012 */
+section.multimedia-etapa>h3,
+section.multimedia-etapa>video,
+section.multimedia-etapa>audio,
+section.multimedia-etapa>p {
     grid-column: 1 / -1;
 }
 
@@ -163,9 +254,8 @@ section:has(article) > h3 {
            con valor original repeat(4, 1fr) */
     }
 
-    /* Especificidad: 001 y 002 */
-    header,
-    div:has(search) {
+    /* Especificidad: 001 */
+    header {
         flex-direction: column;
         /* ADVERTENCIA: redefinición de la propiedad
            con valor original row */
@@ -179,23 +269,39 @@ section:has(article) > h3 {
     }
 
     /* Especificidad: 002 */
-    header > button {
+    header>button {
         display: block;
-        margin-bottom: 1rem;
         /* ADVERTENCIA: redefinición de la propiedad
            display con valor original none */
+        margin-bottom: 1rem;
     }
 
     /* Especificidad: 002 */
-    header > nav {
+    header>nav {
         display: none;
+        /* ADVERTENCIA: redefinición de la propiedad
+           display con valor original flex */
     }
 
     /* Especificidad: 012 */
-    header > nav.abierto {
+    header>nav.abierto {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
+    }
+
+    /* Especificidad: 011 */
+    main>.portada {
+        grid-template-columns: 1fr;
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original minmax(0, 3fr) minmax(0, 2fr) */
+    }
+
+    /* Especificidad: 011 */
+    section.multimedia-etapa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original repeat(3, minmax(0, 1fr)) */
     }
 }
 
@@ -203,12 +309,12 @@ section:has(article) > h3 {
 @media (max-width: 768px) {
 
     /* Especificidad: 003 */
-    article > h2 + img {
+    article>h2+img {
         width: 100%;
     }
 
     /* Especificidad: 003 */
-    main > section > div {
+    main>section>div {
         height: 20rem;
         /* ADVERTENCIA: redefinición de la propiedad
            con valor original 28rem */
@@ -221,14 +327,12 @@ section:has(article) > h3 {
            con valor original repeat(4, 1fr)
            y repeat(2, 1fr) en tabletas */
     }
-}
 
-/* Aumenta el tamaño y la separación de los enlaces
-   de las referencias para mejorar la accesibilidad. */
-/* Especificidad: 0,0,6 */
-main > section > h4 + ul > li > a {
-    display: inline-block;
-    min-height: 1.5em;
-    padding: 0.3em 0;
-    overflow-wrap: anywhere;
+    /* Especificidad: 011 */
+    section.multimedia-etapa {
+        grid-template-columns: 1fr;
+        /* ADVERTENCIA: redefinición de la propiedad
+           con valor original repeat(3, minmax(0, 1fr))
+           y repeat(2, minmax(0, 1fr)) en tabletas */
+    }
 }

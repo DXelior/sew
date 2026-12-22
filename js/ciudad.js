@@ -99,7 +99,7 @@ class Ciudad {
 
         const icono = valor("weather", "icon");
 
-        const imagen = $("<img>").attr({
+        const imagen = $("<img />").attr({
             src: `https://openweathermap.org/img/wn/${icono}@2x.png`,
             alt: valor("weather") || "Icono meteorológico"
         });

@@ -36,7 +36,7 @@ class Equipo {
             ...document.querySelectorAll("main > section")
         ].find(seccion =>
             seccion.querySelector("h3")?.textContent.trim()
-                === "Alineación de corredores"
+            === "Alineación de corredores"
         );
     }
 
@@ -104,14 +104,18 @@ class Equipo {
     }
 
     alinearCiclistas(corredoresJson) {
-        this.alineacion = corredoresJson.map(c => new Ciclista(
-            c.dorsal,
-            c.nacionalidad,
-            c.nacionalidad_codigo,
-            c.nombre,
-            c.apellidos,
-            c.fecha_nacimiento
-        ));
+        this.alineacion = [];
+
+        corredoresJson.forEach(c => {
+            this.alineacion.push(new Ciclista(
+                c.dorsal,
+                c.nacionalidad,
+                c.nacionalidad_codigo,
+                c.nombre,
+                c.apellidos,
+                c.fecha_nacimiento
+            ));
+        });
 
         this.mostrarAlineacion();
     }

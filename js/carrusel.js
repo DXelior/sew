@@ -13,7 +13,7 @@ class Carrusel {
             $("<h2>").text("Instantáneas de LaVuelta")
         );
 
-        $("main > h2").after(this.articulo);
+        $("main > .portada").prepend(this.articulo);
 
         this.getFotografias();
     }
@@ -72,7 +72,7 @@ class Carrusel {
         this.actual = 0;
         this.maximo = this.fotografias.length - 1;
 
-        this.imagen = $("<img>").attr({
+        this.imagen = $("<img />").attr({
             src: this.fotografias[0].url,
             alt: this.fotografias[0].titulo
         });

@@ -1,4 +1,3 @@
-
 /* ***************************************/
 /*             LaVuelta2026              */
 /*          Estilos generales            */
@@ -52,49 +51,48 @@ footer a {
     text-decoration-line: none;
 }
 
-/* Especificidad: 011 */
-a[aria-current] {
+/* Especificidad: 012 */
+header a[aria-current] {
     color: var(--color-secundario);
-    /* ADVERTENCIA: el color de fondo lo proporciona
-       el contenedor del enlace activo. */
+    /* ADVERTENCIA: color de fondo heredado
+       de header --color-principal */
     font-weight: bold;
 }
 
 /* Especificidad: 003 */
-div:has(search) > a {
+div:has(search)>a {
     color: var(--color-principal);
     /* ADVERTENCIA: color de fondo heredado
        de body --color-blanco */
+    font-size: 0.85em;
 }
 
 /* Especificidad: 013 */
-div:has(search) > a[aria-current="page"] {
-    color: var(--color-principal);
-    /* ADVERTENCIA: color de fondo heredado
-       de body --color-blanco */
+div:has(search)>a[aria-current="page"] {
     font-weight: bold;
 }
 
 /* Especificidad: 014 */
-section:has(picture) > ul > li:first-child {
+section:has(picture)>ul>li:first-child {
     font-size: 1.2em;
     font-weight: bold;
 }
 
 /* Especificidad: 014 */
-section:has(picture) > ul > li:nth-child(3) {
+section:has(picture)>ul>li:nth-child(3) {
     font-size: 1.2em;
     font-weight: normal;
 }
 
 /* Especificidad: 014 */
-section:has(picture) > ul > li:nth-child(4) {
+section:has(picture)>ul>li:nth-child(4) {
     font-weight: bold;
 }
 
 /* Especificidad: 011 */
 input[type="search"] {
     border: none;
+    font-size: 1em;
 }
 
 /* Especificidad: 001 */
@@ -133,4 +131,42 @@ tbody th {
 tbody tr:nth-child(even) td {
     background-color: var(--color-secundario);
     color: var(--color-negro);
+}
+
+/* Mejoras derivadas de las pruebas de usabilidad */
+
+/* Presentación del botón de navegación */
+/* Especificidad: 002 */
+header>button {
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+    border: 0.1em solid var(--color-secundario);
+    border-radius: 0.4em;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Indicación del funcionamiento del buscador */
+/* Especificidad: 002 */
+search>small {
+    color: var(--color-principal);
+    background-color: var(--color-blanco);
+    font-size: 0.8em;
+}
+
+/* Especificidad: 002 */
+main>details {
+    border: 0.1em solid var(--color-principal);
+    border-radius: 0.4em;
+    padding: 0.75em;
+}
+
+/* Especificidad: 002 */
+details>summary {
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 0.75em;
+    cursor: pointer;
 }

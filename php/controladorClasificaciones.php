@@ -50,7 +50,7 @@ class ControladorClasificaciones
             $titulo .= " (" . htmlspecialchars($datos['infoEtapa']) . ")";
         }
 
-        $html = "<h2>$titulo</h2>\n";
+        $html = "<h2>$titulo</h2>\n<p>Abre cada clasificación pulsando su título. Para buscar un corredor, abre primero las categorías que quieras consultar.</p>\n";
 
         $secciones = [
             "Clasificación de la Etapa $etapa" => $this->formatearTablaCorredores($datos['etapa']),
@@ -60,11 +60,10 @@ class ControladorClasificaciones
 
         foreach ($secciones as $subtitulo => $contenidoPre) {
             $textoSeguro = htmlspecialchars($contenidoPre);
-            $html .= "<section>\n"
-                   . "    <h3>$subtitulo</h3>\n"
+            $html .= "<details>\n"
+                   . "    <summary>$subtitulo</summary>\n"
                    . "    <pre>$textoSeguro</pre>\n"
-                   . "    <p><a href=\"#top\">Volver arriba</a></p>\n"
-                   . "</section>\n";
+                   . "</details>\n";
         }
 
         return $html;

@@ -117,125 +117,128 @@ class Kml:
         )
 
 
-def obtener_coordenadas(elemento):
+class ConversorKml:
 
-    return (
-        elemento.attrib['longitud'],
-        elemento.attrib['latitud'],
-        elemento.attrib['altitud']
-    )
+    def obtener_coordenadas(self, elemento):
 
+        return (
+            elemento.attrib['longitud'],
+            elemento.attrib['latitud'],
+            elemento.attrib['altitud']
+        )
 
-def xml_a_kml(archivo_xml, archivo_kml):
+    def xml_a_kml(self, archivo_xml, archivo_kml):
 
-    ns = {'ns': 'http://www.uniovi.es'}
+        ns = {'ns': 'http://www.uniovi.es'}
 
-    tree = ET.parse(archivo_xml)
-    root = tree.getroot()
+        tree = ET.parse(archivo_xml)
+        root = tree.getroot()
 
-    etapa = root.find('ns:etapa', ns)
+        etapa = root.find('ns:etapa', ns)
 
-    nombre = etapa.find('ns:nombre', ns).text
-    longitud = float(etapa.find('ns:longitud', ns).text)
+        nombre = etapa.find('ns:nombre', ns).text
+        longitud = float(etapa.find('ns:longitud', ns).text)
 
-    kml = Kml()
+        kml = Kml()
 
-    ET.SubElement(kml.doc, 'name').text = nombre
+        ET.SubElement(kml.doc, 'name').text = nombre
 
-    ET.SubElement(kml.doc, 'description').text = (
-        'Representación aproximada del recorrido de la etapa.'
-    )
+        ET.SubElement(kml.doc, 'description').text = (
+            'Representación aproximada del recorrido de la etapa.'
+        )
 
-    recorrido = []
+        recorrido = []
 
-    salida = etapa.find('ns:datosSalida', ns)
+        salida = etapa.find('ns:datosSalida', ns)
 
-    lon, lat, alt = obtener_coordenadas(salida)
-
-    kml.addPlacemark(
-        salida.text,
-        f'Punto de salida. Altitud: {alt} m',
-        lon, lat, alt,
-        'estiloRojo'
-    )
-
-    recorrido.append((0, f'{lon},{lat},{alt}'))
-
-    puntos = etapa.findall(
-        'ns:puntosAnónimos/ns:puntoAnónimo', ns
-    )
-
-    for indice, punto in enumerate(puntos, start=1):
-
-        lon, lat, alt = obtener_coordenadas(punto)
-        distancia = float(punto.attrib['distancia'])
+        lon, lat, alt = self.obtener_coordenadas(salida)
 
         kml.addPlacemark(
-            f'Punto anónimo {indice}',
-            f'Distancia: {distancia} km. Altitud: {alt} m',
+            salida.text,
+            f'Punto de salida. Altitud: {alt} m',
             lon, lat, alt,
-            'estiloAmarillo'
+            'estiloRojo'
+        )
+
+        recorrido.append((0, f'{lon},{lat},{alt}'))
+
+        puntos = etapa.findall(
+            'ns:puntosAnónimos/ns:puntoAnónimo', ns
+        )
+
+        for indice, punto in enumerate(puntos, start=1):
+
+            lon, lat, alt = self.obtener_coordenadas(punto)
+            distancia = float(punto.attrib['distancia'])
+
+            kml.addPlacemark(
+                f'Punto anónimo {indice}',
+                f'Distancia: {distancia} km. Altitud: {alt} m',
+                lon, lat, alt,
+                'estiloAmarillo'
+            )
+
+            recorrido.append(
+                (distancia, f'{lon},{lat},{alt}')
+            )
+
+        hitos = etapa.findall('ns:hitos/ns:hito', ns)
+
+        for hito in hitos:
+
+            lon, lat, alt = self.obtener_coordenadas(hito)
+            distancia = float(hito.attrib['distancia'])
+
+            tipo = hito.find('ns:tipo', ns).text
+            categoria = hito.find('ns:categoría', ns).text
+
+            if tipo.lower() == 'sprint':
+                estilo = 'estiloAzul'
+            else:
+                estilo = 'estiloVerde'
+
+            kml.addPlacemark(
+                f'{tipo} - {categoria}',
+                f'Kilómetro {distancia}. Altitud: {alt} m',
+                lon, lat, alt,
+                estilo
+            )
+
+            recorrido.append(
+                (distancia, f'{lon},{lat},{alt}')
+            )
+
+        meta = etapa.find('ns:datosMeta', ns)
+
+        lon, lat, alt = self.obtener_coordenadas(meta)
+
+        kml.addPlacemark(
+            meta.text,
+            f'Punto de llegada. Altitud: {alt} m',
+            lon, lat, alt,
+            'estiloRojo'
         )
 
         recorrido.append(
-            (distancia, f'{lon},{lat},{alt}')
+            (longitud, f'{lon},{lat},{alt}')
         )
 
-    hitos = etapa.findall('ns:hitos/ns:hito', ns)
+        recorrido = sorted(dict(recorrido).items())
 
-    for hito in hitos:
+        coordenadas = [
+            coordenada for distancia, coordenada in recorrido
+        ]
 
-        lon, lat, alt = obtener_coordenadas(hito)
-        distancia = float(hito.attrib['distancia'])
+        kml.addLineString(nombre, coordenadas)
 
-        tipo = hito.find('ns:tipo', ns).text
-        categoria = hito.find('ns:categoría', ns).text
+        kml.escribir(archivo_kml)
 
-        if tipo.lower() == 'sprint':
-            estilo = 'estiloAzul'
-        else:
-            estilo = 'estiloVerde'
-
-        kml.addPlacemark(
-            f'{tipo} - {categoria}',
-            f'Kilómetro {distancia}. Altitud: {alt} m',
-            lon, lat, alt,
-            estilo
-        )
-
-        recorrido.append(
-            (distancia, f'{lon},{lat},{alt}')
-        )
-
-    meta = etapa.find('ns:datosMeta', ns)
-
-    lon, lat, alt = obtener_coordenadas(meta)
-
-    kml.addPlacemark(
-        meta.text,
-        f'Punto de llegada. Altitud: {alt} m',
-        lon, lat, alt,
-        'estiloRojo'
-    )
-
-    recorrido.append(
-        (longitud, f'{lon},{lat},{alt}')
-    )
-
-    recorrido = sorted(dict(recorrido).items())
-
-    coordenadas = [
-        coordenada for distancia, coordenada in recorrido
-    ]
-
-    kml.addLineString(nombre, coordenadas)
-
-    # 6. Guardar el documento KML.
-    kml.escribir(archivo_kml)
-
-    print(f"Archivo '{archivo_kml}' generado correctamente.")
-    print(f"Puntos del recorrido: {len(coordenadas)}")
+        print(f"Archivo '{archivo_kml}' generado correctamente.")
+        print(f"Puntos del recorrido: {len(coordenadas)}")
 
 
 if __name__ == "__main__":
-    xml_a_kml('etapaEsquema.xml', 'etapa.kml')
+    ConversorKml().xml_a_kml(
+        "etapaEsquema.xml",
+        "etapa.kml"
+    )

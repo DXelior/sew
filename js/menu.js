@@ -13,7 +13,9 @@ class Menu {
     desplegar() {
         const abierto = this.menu.classList.toggle("abierto");
 
-        this.boton.textContent = abierto ? "✕" : "☰";
+        this.boton.textContent = abierto
+            ? "✕ Cerrar menú"
+            : "☰ Menú";
         this.boton.setAttribute("aria-expanded", String(abierto));
         this.boton.setAttribute("aria-label", abierto
             ? "Cerrar menú de navegación"

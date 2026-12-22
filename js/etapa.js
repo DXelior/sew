@@ -195,6 +195,7 @@ class Etapa {
     generarMultimedia(xmlDoc) {
         const etapa = $(xmlDoc).find("etapa").first();
         const seccion = this.crearSeccion("Multimedia");
+        seccion.addClass("multimedia-etapa");
 
         etapa.find("fotografías > fotografía").each((i, img) => {
             const src = this.obtenerRutaMultimedia($(img).text());
@@ -202,7 +203,7 @@ class Etapa {
             const descripcion = src.split("/").pop()
                 .replace(/\.[^.]+$/, "");
 
-            const imagen = $("<img>").attr({
+            const imagen = $("<img />").attr({
                 src: src,
                 alt: descripcion
             });
@@ -244,7 +245,7 @@ class Etapa {
                     ogg: "audio/ogg"
                 };
 
-                const fuente = $("<source>").attr("src", src);
+                const fuente = $("<source />").attr("src", src);
 
                 if (tipos[extension]) {
                     fuente.attr("type", tipos[extension]);
@@ -280,7 +281,7 @@ class Etapa {
 
     generarAltimetria() {
         this.crearSeccion("Altimetría").append(
-            $("<img>").attr({
+            $("<img />").attr({
                 src: "xml/altimetria.svg",
                 alt: "Gráfico de altimetría de la etapa"
             })
