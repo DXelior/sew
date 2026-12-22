@@ -257,8 +257,10 @@ section.multimedia-etapa>p {
     /* Especificidad: 001 */
     header {
         flex-direction: column;
-        /* ADVERTENCIA: redefinición de la propiedad
-           con valor original row */
+        /* ADVERTENCIA: redefinición con valor original row */
+
+        flex-wrap: nowrap;
+        /* ADVERTENCIA: redefinición con valor original wrap */
     }
 
     /* Especificidad: 002 */
@@ -279,14 +281,17 @@ section.multimedia-etapa>p {
     /* Especificidad: 002 */
     header>nav {
         display: none;
-        /* ADVERTENCIA: redefinición de la propiedad
-           display con valor original flex */
+        /* ADVERTENCIA: redefinición con valor original flex */
+
+        flex-basis: auto;
+        /* ADVERTENCIA: redefinición con valor original 100% */
     }
 
     /* Especificidad: 012 */
     header>nav.abierto {
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: 0.5rem;
     }
 
